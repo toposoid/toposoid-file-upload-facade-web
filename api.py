@@ -39,6 +39,7 @@ from TableAdmin import TableAdmin
 import requests
 
 LOG = tc.LogUtils(__name__)
+ID_GENERATOR = tc.IdUtils()
 #TOPOSOID_MQ_DOCUMENT_ANALYSIS_QUENE = os.environ["TOPOSOID_MQ_DOCUMENT_ANALYSIS_QUENE"]
 
 app = FastAPI(
@@ -61,7 +62,7 @@ rawDataAdmin = RawDataAdmin()
 @app.post("/upload")
 async def upload(uploadContentContext:UploadContentContext= Depends(UploadContentContext.as_form), uploadfile: UploadFile | None = None, X_TOPOSOID_TRANSVERSAL_STATE: Optional[str] = Header(None, convert_underscores=False)):       
     transversalState = TransversalState.parse_raw(X_TOPOSOID_TRANSVERSAL_STATE.replace("'", "\""))
-    id = str(uuid.uuid1())
+    id = ID_GENERATOR.generateId()
     uploadStatus = UploadStatusType.UNSPECIFIED.value 
     originalFilename = ""
     try:        
