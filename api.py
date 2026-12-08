@@ -26,7 +26,7 @@ from pydantic import parse_obj_as
 
 import os
 import traceback
-from middleware import ErrorHandlingMiddleware
+#from middleware import ErrorHandlingMiddleware
 from fastapi.staticfiles import StaticFiles
 import shutil
 import uuid
@@ -37,6 +37,7 @@ from RawDataAdmin import RawDataAdmin
 from ImageAdmin import ImageAdmin
 from TableAdmin import TableAdmin
 import requests
+from ToposoidCommon.ErrorHandlingMiddleware import ErrorHandlingMiddleware
 
 LOG = tc.LogUtils(__name__)
 ID_GENERATOR = tc.IdUtils()

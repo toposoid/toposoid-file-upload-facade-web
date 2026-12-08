@@ -228,3 +228,4 @@ tmp/*
 .vscode
 pyproject.toml
 uv.lock
+*.pem

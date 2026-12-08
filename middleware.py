@@ -13,6 +13,8 @@
   You should have received a copy of the GNU Affero General Public License
   along with this program.  If not, see <http://www.gnu.org/licenses/>.
 '''
+
+"""
 from fastapi import Request, Response, status
 from fastapi.responses import JSONResponse
 from starlette.middleware.base import BaseHTTPMiddleware
@@ -22,7 +24,7 @@ from fastapi.encoders import jsonable_encoder
 import ToposoidCommon as tc
 LOG = tc.LogUtils(__name__)
 
-"""
+
 class ErrorHandlingMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next) -> Response:
         try:            
@@ -38,6 +40,7 @@ class ErrorHandlingMiddleware(BaseHTTPMiddleware):
         return response
 """
 
+"""
 class ErrorHandlingMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next) -> Response:
         # 💡 アンダースコアとハイフンの両方に対応してヘッダを取得
@@ -84,3 +87,4 @@ class ErrorHandlingMiddleware(BaseHTTPMiddleware):
             response = JSONResponse(content=jsonable_encoder(StatusInfo(status="ERROR", message=traceback.format_exc())), status_code=500)
             
         return response
+"""
