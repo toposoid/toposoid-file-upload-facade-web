@@ -24,13 +24,13 @@ The first startup takes a long time until docker pull finishes.
 - Execute the following on the Docker host.
 ```bash
 #IMAGE
-TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-file-upload-facade-web/ {print $1}') bash -c "cd /app/toposoid-file-upload-facade-web && ./get_test_token.sh") && curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -F "uploadfile=@./testdata/IMG_TEST.jpg" -F "featureType=1"   -F "url="
+TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-file-upload-facade-web/ {print $1}') bash -c "cd /app/toposoid-file-upload-facade-web && ./get_test_token.sh") && curl -X POST -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -F "uploadfile=@./testdata/IMG_TEST.jpg" -F "featureType=1"   -F "url="  http://localhost:9024/upload
 
 #TABLE
-TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-file-upload-facade-web/ {print $1}') bash -c "cd /app/toposoid-file-upload-facade-web && ./get_test_token.sh") && curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -F "uploadfile=@./testdata/TABLE_TEST.xlsx" -F "featureType=2"   -F "url="
+TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-file-upload-facade-web/ {print $1}') bash -c "cd /app/toposoid-file-upload-facade-web && ./get_test_token.sh") && curl -X POST -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -F "uploadfile=@./testdata/TABLE_TEST.xlsx" -F "featureType=2"   -F "url="  http://localhost:9024/upload
 
 #DOCUMENT
-TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-file-upload-facade-web/ {print $1}') bash -c "cd /app/toposoid-file-upload-facade-web && ./get_test_token.sh") && curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -F "uploadfile=@./testdata/PDF_TEST.xlsx" -F "featureType=5"   -F "url="
+TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-file-upload-facade-web/ {print $1}') bash -c "cd /app/toposoid-file-upload-facade-web && ./get_test_token.sh") && curl -X POST -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -F "uploadfile=@./testdata/PDF_TEST.xlsx" -F "featureType=5"   -F "url="  http://localhost:9024/upload
 
 ```
 ## Output
@@ -42,14 +42,22 @@ TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /
   "status": 1
 }
 ```
-
-#TABLE
-    IMAGE = 1
-    TABLE = 2
-    SYNONYM = 3
-    PREDICATE_ARGUMENT = 4
-    DOCUMENT = 5
-
+- TABLE
+```json
+{
+  "id": "01a2985f-0d86-7b94-b9c8-2fec7223c343",
+  "url": "http://toposoid-contents-admin-web:9012/contents/temporaryUse/01a2985f-0d86-7b94-b9c8-2fec7223c343.xlsx",
+  "status": 1
+}
+```
+- DOCUMENT
+```json
+{
+  "id": "01a29860-102a-7c25-9c11-4c3c482b0ea2",
+  "url": "http://toposoid-contents-admin-web:9012/contents/temporaryUse/01a29860-102a-7c25-9c11-4c3c482b0ea2.pdf",
+  "status": 1
+}
+```
 
 ## Note
 * This microservice uses 9024 as the default port.
