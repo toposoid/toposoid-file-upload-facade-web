@@ -17,7 +17,7 @@ This microservice provides functionality for uploading all content to Toposoid.
 
 ## Setup For Standalone
 ```bssh
-docker-compose up
+docker compose up
 ```
 The first startup takes a long time until docker pull finishes.
 ## Usage
