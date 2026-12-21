@@ -30,7 +30,7 @@ TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /
 TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-file-upload-facade-web/ {print $1}') bash -c "cd /app/toposoid-file-upload-facade-web && ./get_test_token.sh") && curl -X POST -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -F "uploadfile=@./testdata/TABLE_TEST.xlsx" -F "featureType=2"   -F "url="  http://localhost:9024/upload
 
 #DOCUMENT
-TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-file-upload-facade-web/ {print $1}') bash -c "cd /app/toposoid-file-upload-facade-web && ./get_test_token.sh") && curl -X POST -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -F "uploadfile=@./testdata/PDF_TEST.xlsx" -F "featureType=5"   -F "url="  http://localhost:9024/upload
+TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-file-upload-facade-web/ {print $1}') bash -c "cd /app/toposoid-file-upload-facade-web && ./get_test_token.sh") && curl -X POST -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -F "uploadfile=@./testdata/PDF_TEST.pdf" -F "featureType=5"   -F "url="  http://localhost:9024/upload
 
 ```
 ## Output
